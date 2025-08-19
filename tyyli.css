@@ -1,0 +1,14 @@
+ol {position: relative; padding-left: 15px;}
+h1 {border-bottom: 2px solid;}
+.button {
+    background-color: green;
+    border: none;
+    color: white;
+    display: inline-block;
+    padding: 8px 25px;
+    border-radius: 8px;
+}
+.button:hover {
+    background-color: darkgreen;
+    border: solid 1px black;
+}

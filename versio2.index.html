@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaverilista versio 2</title>
+    <link rel="stylesheet" href="tyyli.css">
+</head>
+<body>
+    <button onclick="location.href='index.html';">Versio 1</button>
+    <h1>Kaverilista versio 2</h1>
+    <form id="friendForm">
+    <input type="text" id="nameInput" placeholder="Anna nimi">
+    <button class ="button" type="button" id="lisäänimi"> Lisää</button>
+    <button class ="button" type="button" id="Poistanimi"> Poista</button>
+    <button class ="button" type="button" id="Järjestänimet"> Järjestä</button>
+    </form>
+    <h3>Nimet:</h3>
+    <div id="nimilista"></div>
+    <script>
+        let names = [];
+        document.getElementById("lisäänimi").addEventListener("click", function(){
+            let name = document.getElementById("nameInput").value;
+            if (name) {
+                names.push(name);
+                document.getElementById("nameInput").value = "";
+            }
+
+            let html = "<strong></strong><ol>";
+            for (let i = 0; i < names.length; i++) {
+                html += `<li>${names[i]}</li>`;
+            }
+            html += "</ol>";
+            document.getElementById("nimilista").innerHTML = html;
+        
+        document.getElementById("nameInput").addEventListener("keydown", function(event){
+            if (event.key === "Enter"){
+                event.preventDefault();
+                let name = document.getElementById("nameInput").value;
+                if (name) {
+                    names.push(name);
+                    document.getElementById("nameInput").value = "";
+                }                
+                let html = "<strong></strong><ol>";
+                for (let i = 0; i < names.length; i++){
+                    html += `<li>${names[i]}</li>`;
+                }
+                html += "</ol>";
+                document.getElementById("nimilista").innerHTML = html;
+
+            }
+        })
+            
+        })
+        document.getElementById("Poistanimi").addEventListener("click", function(){
+            let name = document.getElementById("nameInput").value;
+            if (!name) return;
+            let index = names.indexOf(name);
+            if (index !== -1) {
+                names.splice(index, 1);
+            }
+            document.getElementById("nameInput").value = "";
+            let html = "<strong></strong><ol>";
+            for (let i = 0; i < names.length; i++) {
+                html += `<li>${names[i]}</li>`;
+            }
+            html += "</ol>";
+            document.getElementById("nimilista").innerHTML = html;
+        });
+        document.getElementById("Järjestänimet").addEventListener("click", function(){
+            names.sort();
+            let html = "<strong></strong><ol>";
+            for (let i = 0; i < names.length; i++) {
+                html += `<li>${names[i]}</li>`;
+            }
+            html += "</ol>";
+            document.getElementById("nimilista").innerHTML = html;
+        })
+    </script>
+</body>
+</html>

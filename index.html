@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaverilista</title>
+    <link rel="stylesheet" href="tyyli.css">
+</head>
+<body>
+    <button onclick="location.href='versio2.index.html';">Versio 2</button>
+    <h1>Kaverilista versio 1</h1>
+    <p>Anna kymmenen nimeä</p>
+    <form id="friendForm">
+        <button class ="button" type="button" id="start">Aloita</button>
+        <button class ="button" type="reset" id="reset">Tyhjennä</button>
+    </form>
+    <div id="nimilista"></div>
+    <script>
+        document.getElementById("start").addEventListener("click", function() {
+            let names = [];
+            for (let i = 0; i < 10; i++) {
+                let name = prompt(`Anna nimi ${i+1}/10:`);
+                if (name) {
+                    names.push(name);
+                }
+            }
+            let html = "<strong>Nimet:</strong><ol>";
+            for (let i = 0; i < names.length; i++) {
+                html += `<li>${names[i]}</li>`;
+            }
+            html += "</ol>";
+            document.getElementById("nimilista").innerHTML = html;
+        });
+
+        document.getElementById("reset").addEventListener("click", function() {
+            document.getElementById("nimilista").innerHTML = "";
+        });
+
+    </script>
+</body>
+</html>
